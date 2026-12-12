@@ -1,0 +1,31 @@
+DROP DATABASE IF EXISTS taller_paletas_tt;
+CREATE DATABASE taller_paletas_tt CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
+USE taller_paletas_tt;
+
+CREATE TABLE jugador (
+    id_jugador       INT          NOT NULL AUTO_INCREMENT,
+    rut_jugador      VARCHAR(15)  NOT NULL,
+    nombre_jugador   VARCHAR(80)  NOT NULL,
+    telefono_jugador VARCHAR(20)  NOT NULL,
+    CONSTRAINT pk_jugador PRIMARY KEY (id_jugador),
+    CONSTRAINT uq_jugador_rut UNIQUE (rut_jugador)
+);
+
+CREATE TABLE paleta (
+    id_paleta             INT           NOT NULL AUTO_INCREMENT,
+    id_jugador            INT           NOT NULL,
+    codigo_paleta         VARCHAR(20)   NOT NULL,
+    tipo_paleta           VARCHAR(30)   NOT NULL,
+    estado_trabajo        VARCHAR(25)   NOT NULL,
+    madera_base           VARCHAR(60)   NOT NULL,
+    grosor_esponja_mm     DOUBLE        NOT NULL,
+    goma_drive            VARCHAR(50)   NULL,
+    nivel_agresividad     INT           NULL,
+    goma_defensiva        VARCHAR(50)   NULL,
+    requiere_barniz_extra BOOLEAN       NULL,
+    CONSTRAINT pk_paleta PRIMARY KEY (id_paleta),
+    CONSTRAINT uq_paleta_codigo UNIQUE (codigo_paleta),
+    CONSTRAINT fk_paleta_jugador FOREIGN KEY (id_jugador) REFERENCES jugador (id_jugador),
+    CONSTRAINT ck_paleta_grosor CHECK (grosor_esponja_mm BETWEEN 0.5 AND 3.0),
+    CONSTRAINT ck_paleta_agresividad CHECK (nivel_agresividad BETWEEN 1 AND 10 OR nivel_agresividad IS NULL)
+);

@@ -1,0 +1,27 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f7f9fb;
+}
+
+.titulo-principal {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b2a4a;
+}
+
+.titulo-seccion {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b2a4a;
+}
+
+.mensaje-error {
+    -fx-text-fill: #9b1c1c;
+    -fx-font-weight: bold;
+}
+
+.mensaje-estado {
+    -fx-text-fill: #1e4620;
+    -fx-font-weight: bold;
+}
